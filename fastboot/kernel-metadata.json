@@ -1,0 +1,22 @@
+{
+  "id": "huylmhuhu/qwen4-35b-a3b-fastboot",
+  "title": "Qwen4 35B A3B Fastboot",
+  "code_file": "qwen4-35b-a3b-fastboot.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "huylmhuhu/qwen4-llama-cpp-runtime",
+    "allenmoraa/qwen4-35b-a3b-uncensored-gguf"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

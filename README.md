@@ -1,87 +1,87 @@
 # Qwen4-35B-A3B Uncensored on Kaggle T4 x2 (`llama.cpp` + Cloudflare Tunnel)
 
-Host và chạy mô hình **`OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF`** (`Q4_K_M` + Vision `mmproj` + MTP Speculative Decoding) hoàn toàn miễn phí trên **Kaggle GPU T4 x2 (30 GB VRAM + 30 GB RAM)**, kèm **Web Chat UI** và **OpenAI-compatible API (`/v1`)** qua **Cloudflare Tunnel**.
+Host and run **`OpenUncensored/Qwen4-35B-A3B-Uncensored-GGUF`** (`Q4_K_M` + Vision `mmproj` + MTP speculative decoding) completely free on **Kaggle GPU T4 x2 (30 GB VRAM + 30 GB RAM)**, with a **Web Chat UI** and **OpenAI-compatible API (`/v1`)** through **Cloudflare Tunnel**.
 
 ---
 
-## 🔗 Liên kết Kaggle (Chạy trực tiếp)
+## 🔗 Kaggle Links (Run Directly)
 
-| Thành phần | Liên kết | Ghi chú |
+| Component | Link | Notes |
 |---|---|---|
-| **Notebook Fast-Boot (Khuyên dùng)** | [huylmhuhu/qwen4-35b-a3b-fastboot](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-fastboot) | Khởi động **~2–3 phút**, gắn sẵn Dataset, **không cần `HF_TOKEN`** |
-| **Notebook Serve gốc** | [huylmhuhu/qwen4-35b-a3b-uncensored-serve](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-uncensored-serve) | Tải trực tiếp từ Hugging Face + đóng gói runtime |
-| **Dataset Runtime CUDA 12.8** | [huylmhuhu/qwen4-llama-cpp-runtime](https://www.kaggle.com/datasets/huylmhuhu/qwen4-llama-cpp-runtime) | `llama.cpp b13132` (CUDA 12.8) + `cudart` + `cloudflared` |
-| **Dataset Model GGUF** | [`allenmoraa/qwen4-35b-a3b-uncensored-gguf`](https://www.kaggle.com/datasets/allenmoraa/qwen4-35b-a3b-uncensored-gguf) | Public Dataset chứa đủ `Q4_K_M`, `mmproj-BF16`, `mtp-Q4_K_M` |
-| **Dataset Builder (CPU)** | [huylmhuhu/qwen4-build-gguf-private-dataset-cpu](https://www.kaggle.com/code/huylmhuhu/qwen4-build-gguf-private-dataset-cpu) | Notebook CPU phụ trợ dựng dataset GGUF riêng |
+| **Fast-Boot Notebook (Recommended)** | [huylmhuhu/qwen4-35b-a3b-fastboot](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-fastboot) | Boots in **~2–3 minutes**, includes attached datasets, and **does not require `HF_TOKEN`** |
+| **Original Serve Notebook** | [huylmhuhu/qwen4-35b-a3b-uncensored-serve](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-uncensored-serve) | Downloads directly from Hugging Face and packages the runtime |
+| **CUDA 12.8 Runtime Dataset** | [huylmhuhu/qwen4-llama-cpp-runtime](https://www.kaggle.com/datasets/huylmhuhu/qwen4-llama-cpp-runtime) | `llama.cpp b13132` (CUDA 12.8) + `cudart` + `cloudflared` |
+| **GGUF Model Dataset** | [`allenmoraa/qwen4-35b-a3b-uncensored-gguf`](https://www.kaggle.com/datasets/allenmoraa/qwen4-35b-a3b-uncensored-gguf) | Public dataset containing `Q4_K_M`, `mmproj-BF16`, and `mtp-Q4_K_M` |
+| **Dataset Builder (CPU)** | [huylmhuhu/qwen4-build-gguf-private-dataset-cpu](https://www.kaggle.com/code/huylmhuhu/qwen4-build-gguf-private-dataset-cpu) | CPU notebook that assists with building a private GGUF dataset |
 
 ---
 
-## ⚡ Bắt đầu nhanh trong 3 bước (Fast-Boot ~2–3 phút)
+## ⚡ Quick Start in 3 Steps (Fast-Boot ~2–3 minutes)
 
-> Không cần `HF_TOKEN`, không cần `KAGGLE_KEY` — ai cũng có thể chạy ngay!
+> No `HF_TOKEN` or `KAGGLE_KEY` is needed — anyone can run it immediately!
 
-1. Mở notebook **[qwen4-35b-a3b-fastboot](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-fastboot)** → bấm **Edit** (hoặc **Copy & Edit**).
-2. Trong mục **Settings** bên phải:
+1. Open the **[qwen4-35b-a3b-fastboot](https://www.kaggle.com/code/huylmhuhu/qwen4-35b-a3b-fastboot)** notebook → click **Edit** (or **Copy & Edit**).
+2. In the **Settings** panel on the right:
    - **Accelerator:** `GPU T4 x2`
    - **Internet:** `On`
-3. Tùy chỉnh cấu hình ở Cell đầu tiên (nếu cần) rồi bấm **Run All**:
-   - `REQUIRE_API_KEY = False`: vào thẳng Web Chat qua link Cloudflare không cần nhập API Key (tiện test & chia sẻ).
-   - `REQUIRE_API_KEY = True`: bảo vệ endpoint bằng `API_KEY` (đọc từ Kaggle Secrets `API_KEY`, đặt qua `CUSTOM_API_KEY`, hoặc tự sinh ngẫu nhiên).
-4. Sau ~2–3 phút, kiểm tra output để lấy:
+3. Customize the configuration in the first cell if needed, then click **Run All**:
+   - `REQUIRE_API_KEY = False`: open the Web Chat directly through the Cloudflare link without entering an API key (convenient for testing and sharing).
+   - `REQUIRE_API_KEY = True`: protect the endpoint with `API_KEY` (read from Kaggle Secret `API_KEY`, set through `CUSTOM_API_KEY`, or generated automatically).
+4. After ~2–3 minutes, check the output for:
    - **Web Chat:** `https://<random>.trycloudflare.com`
    - **API Base:** `https://<random>.trycloudflare.com/v1`
    - **Model ID:** `qwen4-35b-a3b-uncensored`
 
 ---
 
-## 🛠️ Cấu trúc thư mục
+## 🛠️ Directory Structure
 
 ```text
 .
 ├── fastboot/
-│   ├── qwen4-35b-a3b-fastboot.ipynb       # Notebook khởi động nhanh 2–3 phút từ Kaggle Datasets
+│   ├── qwen4-35b-a3b-fastboot.ipynb       # Fast 2–3 minute startup notebook from Kaggle Datasets
 │   └── kernel-metadata.json
 ├── serve/
-│   ├── qwen4-35b-a3b-uncensored-serve.ipynb  # Notebook tải từ Hugging Face & serve đầy đủ
+│   ├── qwen4-35b-a3b-uncensored-serve.ipynb  # Downloads from Hugging Face and runs the full server
 │   └── kernel-metadata.json
 ├── dataset-builder/
-│   ├── build-gguf-dataset.ipynb           # Notebook CPU hỗ trợ build dataset GGUF
+│   ├── build-gguf-dataset.ipynb           # CPU notebook for building a GGUF dataset
 │   └── kernel-metadata.json
 └── README.md
 ```
 
 ---
 
-## ⚙️ Điểm tối ưu kỹ thuật trên Kaggle T4 x2
+## ⚙️ Technical Optimizations on Kaggle T4 x2
 
-### 1. Giải quyết triệt để lỗi treo `processing` / `< 1 tok/s` khi đọc từ `/kaggle/input`
-Kaggle gắn `/kaggle/input` qua **GCS FUSE** (filesystem mạng). Nếu dùng `mmap` / lazy loading mặc định trên file `Q4_K_M` (~21 GB, gồm ~11.5 GiB bảng PLE), `llama-server` sẽ đọc ngẫu nhiên từng trang qua mạng khiến tốc độ tụt xuống `< 1 tok/s` và trình duyệt kẹt ở trạng thái `processing`.
+### 1. Completely eliminates the stuck `processing` / `< 1 tok/s` issue when reading from `/kaggle/input`
+Kaggle mounts `/kaggle/input` through **GCS FUSE** (a network filesystem). With the default `mmap` / lazy loading on the `Q4_K_M` file (~21 GB, including an ~11.5 GiB PLE table), `llama-server` randomly reads pages over the network, which reduces speed to `< 1 tok/s` and leaves the browser stuck in `processing`.
 
-Notebook Fast-Boot khắc phục bằng cách truyền:
+The Fast-Boot notebook fixes this by passing:
 ```bash
 --load-mode none --lazy-mode off
 ```
-Lúc khởi động, `llama-server` đọc tuần tự toàn bộ model vào **30 GiB RAM hệ thống** + split đều lên **2x Tesla T4**, hoàn toàn loại bỏ FUSE random I/O khi suy luận.
+At startup, `llama-server` sequentially loads the entire model into **30 GiB of system RAM** and splits it evenly across **2x Tesla T4**, completely eliminating random FUSE I/O during inference.
 
-### 2. Hiệu năng đo thực tế (Fast-Boot trên Kaggle T4 x2)
-- **Decode speed:** `~45.8 tok/s` (nhờ MoE A3B + MTP speculative decoding `--draft-max 2`)
+### 2. Measured Performance (Fast-Boot on Kaggle T4 x2)
+- **Decode speed:** `~45.8 tok/s` (thanks to MoE A3B + MTP speculative decoding `--draft-max 2`)
 - **Prompt processing:** `~104.6 tok/s`
-- **VRAM sử dụng:** `~12.6 GiB` (GPU 0) + `~12.4 GiB` (GPU 1)
-- **RAM hệ thống:** `~16.39 / 31.35 GiB`
-- **Context length:** `65,536` tokens (có thể tăng tới `131,072`)
-- **Multimodal Vision:** bật sẵn qua `mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf`
-- **Bảo vệ quota GPU:** tự động dừng sau `IDLE_MINUTES = 60` phút không có request hoặc `MAX_HOURS = 11.5` giờ.
+- **VRAM usage:** `~12.6 GiB` (GPU 0) + `~12.4 GiB` (GPU 1)
+- **System RAM:** `~16.39 / 31.35 GiB`
+- **Context length:** `65,536` tokens (can be increased to `131,072`)
+- **Multimodal Vision:** enabled through `mmproj-Qwen4-35B-A3B-Uncensored-BF16.gguf`
+- **GPU quota protection:** automatically stops after `IDLE_MINUTES = 60` minutes without a request or after `MAX_HOURS = 11.5` hours.
 
 ---
 
-## 💻 Gọi qua OpenAI Python SDK
+## 💻 Call with the OpenAI Python SDK
 
 ```python
 from openai import OpenAI
 
 client = OpenAI(
     base_url="https://<your-tunnel-url>.trycloudflare.com/v1",
-    api_key="no-key-needed",  # hoặc API_KEY nếu đặt REQUIRE_API_KEY = True
+    api_key="no-key-needed",  # or API_KEY if REQUIRE_API_KEY = True
 )
 
 resp = client.chat.completions.create(
@@ -93,6 +93,6 @@ print(resp.choices[0].message.content)
 
 ---
 
-## ⚠️ Lưu ý sử dụng
-- Mở link `trycloudflare.com` trong **tab trình duyệt mới** (nếu mở trực tiếp từ iframe/link referer có thể gặp chặn cross-site từ proxy).
-- Nếu phiên chạy Batch trên Kaggle bị `QUEUED`, hãy mở notebook trên Kaggle và bấm **Edit → Run All** ở chế độ **Interactive** để nhận GPU T4 x2 nhanh hơn.
+## ⚠️ Usage Notes
+- Open the `trycloudflare.com` link in a **new browser tab** (opening it directly from an iframe or referer link may trigger proxy cross-site blocking).
+- If a Kaggle Batch run is `QUEUED`, open the notebook in Kaggle and click **Edit → Run All** in **Interactive** mode to obtain the T4 x2 GPU sooner.
